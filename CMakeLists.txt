@@ -12,8 +12,8 @@ ASE FOUNDATION BUILD CONFIGURATION
 @layer       0 (Foundation)
 @usecase     usecase:100051 - resolve module dependencies
 @created     2025-12-15
-@modified    2026-10-19
-@version     00.00.24.00024 [init]
+@modified    2026-12-12
+@version     00.00.24.00025 [init]
 
 Copyright (c) Jan Ohlmann. All rights reserved.
 Licensed to ANTARES SIMULACAO LTDA. Use is governed by LICENSE.md and PJV.md in this repository.
@@ -126,6 +126,13 @@ add_library(${PROJECT_NAME} INTERFACE
     ]]
     include/ase/math/random.hpp
     include/ase/math/random_std.hpp
+
+    #[[
+    FINITENESS
+    ase::math::isfinite, the forward to std::isfinite in a header of its own: only the units
+    that test finiteness include it, so a change here recompiles no other unit.
+    ]]
+    include/ase/math/finite.hpp
 
     #[[
     SCALARS
